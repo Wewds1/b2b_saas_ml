@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>B2B SaaS Churn Demo</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <p class="eyebrow">B2B SaaS ML app</p>
+      <h1>Churn risk in a clean, black-and-white interface.</h1>
+      <p class="lead">Enter account health signals and the model returns a risk band, a probability, and a clear next action.</p>
+    </section>
+
+    <section class="panel">
+      <form id="predict-form" class="form-grid">
+        <fieldset>
+          <legend>Company context</legend>
+          <label>Country<input name="country" value="United States" /></label>
+          <label>Region<input name="region" value="West" /></label>
+          <label>Industry<input name="industry" value="Software" /></label>
+          <label>Company size<input name="company_size_band" value="Mid-Market" /></label>
+          <label>Customer segment<input name="customer_segment" value="Mid-Market" /></label>
+          <label>Acquisition channel<input name="acquisition_channel" value="Inbound" /></label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Commercial setup</legend>
+          <label>Contract type<input name="contract_type" value="Annual" /></label>
+          <label>Plan tier<input name="plan_tier" value="Growth" /></label>
+          <label>Pricing model<input name="pricing_model" value="Per Seat" /></label>
+          <label>Support tier<input name="support_tier" value="Priority" /></label>
+          <label>Discount %<input name="discount_pct" type="number" step="0.1" value="10" /></label>
+          <label>MRR<input name="mrr_usd" type="number" step="0.1" value="2500" /></label>
+          <label>ACV<input name="annual_contract_value_usd" type="number" step="0.1" value="30000" /></label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Product usage</legend>
+          <label>Seat utilization %<input name="seat_utilization_pct" type="number" step="0.1" value="76" /></label>
+          <label>Feature adoption %<input name="feature_adoption_pct" type="number" step="0.1" value="62" /></label>
+          <label>Weekly logins<input name="weekly_logins" type="number" step="0.1" value="24" /></label>
+          <label>API calls 30d<input name="api_calls_30d" type="number" step="0.1" value="900" /></label>
+          <label>Integrations active<input name="integrations_active" type="number" value="2" /></label>
+          <label>Usage drop %<input name="usage_drop_pct" type="number" step="0.1" value="8" /></label>
+          <label>Product health score<input name="product_health_score" type="number" step="0.1" value="76" /></label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Support and billing</legend>
+          <label>Support tickets 90d<input name="support_tickets_90d" type="number" value="2" /></label>
+          <label>Escalations 90d<input name="escalations_90d" type="number" value="0" /></label>
+          <label>Invoice delay days<input name="invoice_delay_days" type="number" value="1" /></label>
+          <label>Payment failures 12m<input name="payment_failures_12m" type="number" value="0" /></label>
+          <label>CSAT<input name="csat_score" type="number" step="0.1" value="4.1" /></label>
+          <label>NPS<input name="nps_score" type="number" step="0.1" value="20" /></label>
+          <label>Renewal months left<input name="renewal_months_left" type="number" value="5" /></label>
+          <label>Unresolved tickets<input name="unresolved_tickets" type="number" value="0" /></label>
+        </fieldset>
+
+        <div class="actions">
+          <button type="submit">Predict churn risk</button>
+          <p class="hint">The model, the notebooks, and the README are built to teach the why behind the numbers.</p>
+        </div>
+      </form>
+    </section>
+
+    <section id="results" class="results" hidden></section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
+

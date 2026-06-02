@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: b2b-saas-churn-demo
+    env: python
+    buildCommand: pip install -r requirements.txt && pip install .
+    startCommand: uvicorn app:app --host 0.0.0.0 --port 7000
+    autoDeploy: true
