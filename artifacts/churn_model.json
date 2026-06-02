@@ -1,0 +1,28 @@
+{
+  "target": "churn_next_90d",
+  "source": "D:\\Projects\\B2B_SaaS\\data\\raw\\b2b_saas_health.csv",
+  "sample_size": 12000,
+  "strategy": "knn",
+  "selection_mode": "auto",
+  "metrics": {
+    "strategy": "knn",
+    "valid_auc": 0.5269367839062084,
+    "test_auc": 0.4966664652446271,
+    "train_rows": 10250.0,
+    "test_rows": 1750.0
+  },
+  "strategy_summary": {
+    "simple": {
+      "valid_auc": 0.5264996336264322,
+      "test_auc": 0.4471141257276371
+    },
+    "knn": {
+      "valid_auc": 0.5269367839062084,
+      "test_auc": 0.44694543476947246
+    },
+    "iterative": {
+      "valid_auc": 0.525179856115108,
+      "test_auc": 0.4473759743791166
+    }
+  }
+}
